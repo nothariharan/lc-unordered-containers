@@ -335,11 +335,13 @@ insert ary idx b = runST (insertM ary idx b)
 insertM :: Array e -> Int -> e -> ST s (Array e)
 insertM ary idx b =
     CHECK_BOUNDS("insertM", count + 1, idx)
-        do mary <- new (count+1) b
-           copy ary 0 mary 0 idx
-           copy ary idx mary (idx+1) (count-idx)
-           unsafeFreeze mary
-  where !count = length ary
+        do
+            mary <- new (count + 1) b
+            copy ary 0 mary 0 (idx + 1)
+            copy ary idx mary (idx + 1) (count - idx)
+            unsafeFreeze mary
+  where
+    !count = length ary
 {-# INLINE insertM #-}
 
 -- | \(O(n)\) Update the element at the given position in this array.
